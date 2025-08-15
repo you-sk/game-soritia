@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>クロンダイクソリティア</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="game-container">
+        <div class="top-section">
+            <div class="stock-waste">
+                <div class="stock pile" id="stock">
+                    <div class="card-placeholder">Stock</div>
+                </div>
+                <div class="waste pile" id="waste">
+                    <div class="card-placeholder">Waste</div>
+                </div>
+            </div>
+            <div class="foundations">
+                <div class="foundation pile" id="foundation0" data-suit="">
+                    <div class="card-placeholder">♠</div>
+                </div>
+                <div class="foundation pile" id="foundation1" data-suit="">
+                    <div class="card-placeholder">♥</div>
+                </div>
+                <div class="foundation pile" id="foundation2" data-suit="">
+                    <div class="card-placeholder">♦</div>
+                </div>
+                <div class="foundation pile" id="foundation3" data-suit="">
+                    <div class="card-placeholder">♣</div>
+                </div>
+            </div>
+        </div>
+        <div class="tableau-section">
+            <div class="tableau pile" id="tableau0"></div>
+            <div class="tableau pile" id="tableau1"></div>
+            <div class="tableau pile" id="tableau2"></div>
+            <div class="tableau pile" id="tableau3"></div>
+            <div class="tableau pile" id="tableau4"></div>
+            <div class="tableau pile" id="tableau5"></div>
+            <div class="tableau pile" id="tableau6"></div>
+        </div>
+        <div class="controls">
+            <button id="new-game">新しいゲーム</button>
+            <span id="score">スコア: 0</span>
+            <span id="time">時間: 00:00</span>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

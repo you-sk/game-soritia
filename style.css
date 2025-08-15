@@ -1,0 +1,249 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.game-container {
+    background: #2a5f3f;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    max-width: 1200px;
+    width: 100%;
+}
+
+.top-section {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 30px;
+    gap: 20px;
+}
+
+.stock-waste {
+    display: flex;
+    gap: 15px;
+}
+
+.foundations {
+    display: flex;
+    gap: 15px;
+}
+
+.tableau-section {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    min-height: 400px;
+}
+
+.pile {
+    width: 100px;
+    min-height: 140px;
+    border: 2px solid rgba(255,255,255,0.2);
+    border-radius: 8px;
+    position: relative;
+    background: rgba(0,0,0,0.1);
+}
+
+.tableau {
+    width: 100px;
+    min-height: 140px;
+}
+
+.card-placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 140px;
+    color: rgba(255,255,255,0.3);
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.card {
+    width: 96px;
+    height: 136px;
+    border: 2px solid #333;
+    border-radius: 8px;
+    position: absolute;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-size: 20px;
+    font-weight: bold;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+}
+
+.card.face-up {
+    background: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 4px;
+}
+
+.card.face-down {
+    background: linear-gradient(45deg, #1e3c72 0%, #2a5298 100%);
+    border: 2px solid #fff;
+}
+
+.card.red {
+    color: #d32f2f;
+}
+
+.card.black {
+    color: #212121;
+}
+
+.card.dragging {
+    opacity: 0.5;
+    z-index: 1000;
+}
+
+.card.drag-over {
+    border: 3px solid #4caf50;
+}
+
+.tableau .card {
+    position: absolute;
+}
+
+.card-top {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    padding-left: 4px;
+}
+
+.card-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    padding-right: 4px;
+    transform: rotate(180deg);
+}
+
+.top-rank, .bottom-rank {
+    font-size: 16px;
+    font-weight: bold;
+    margin-right: 2px;
+}
+
+.top-suit, .bottom-suit {
+    font-size: 18px;
+}
+
+.card-center {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-grow: 1;
+}
+
+.card-face {
+    font-size: 48px;
+    font-weight: bold;
+}
+
+.card-suit-large {
+    font-size: 48px;
+}
+
+.card-pips {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-content: center;
+    width: 70px;
+    gap: 2px;
+}
+
+.suit-pip {
+    font-size: 16px;
+    line-height: 1;
+}
+
+.controls {
+    margin-top: 30px;
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    align-items: center;
+}
+
+#new-game {
+    background: #4caf50;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+#new-game:hover {
+    background: #45a049;
+}
+
+#score, #time {
+    color: white;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.foundation.valid-drop {
+    border: 3px solid #4caf50;
+    background: rgba(76, 175, 80, 0.2);
+}
+
+.tableau.valid-drop {
+    border: 3px solid #4caf50;
+    background: rgba(76, 175, 80, 0.2);
+}
+
+.waste .card {
+    position: absolute;
+    left: 2px;
+    top: 2px;
+}
+
+.stock {
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+}
+
+.stock:hover {
+    background: rgba(255,255,255,0.1);
+}
+
+.stock .card {
+    pointer-events: auto;
+}
+
+@media (max-width: 1024px) {
+    .pile, .tableau {
+        width: 80px;
+    }
+    
+    .card {
+        width: 76px;
+        height: 106px;
+    }
+    
+    .card-placeholder {
+        height: 110px;
+        font-size: 20px;
+    }
+}
